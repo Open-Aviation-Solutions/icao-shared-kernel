@@ -26,6 +26,7 @@ pub mod fstd;
 pub mod fstd_session;
 mod iso_date;
 pub mod issuing_state;
+pub mod medical_assessment;
 pub mod pilot;
 
 pub use aircraft::{Aircraft, AircraftRegistration, AircraftType, NationalityMark};
@@ -42,6 +43,7 @@ pub use flight::Flight;
 pub use fstd::{DeviceDesignation, DeviceQualification, FlightSimulationTrainingDevice, FstdKind};
 pub use fstd_session::FstdSession;
 pub use issuing_state::IssuingState;
+pub use medical_assessment::MedicalAssessmentClass;
 pub use pilot::{
     age_on, AircraftCategory, AirlineTransportCategory, Capacity, IssuedTitle, Licence,
     LicenceTitle, MinimumAges, Pilot, PrivateOrCommercialCategory,

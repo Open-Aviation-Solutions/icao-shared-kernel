@@ -58,7 +58,7 @@ test alongside it and record the regulatory basis in the doc comment.
   (`fstd_session.rs`). A value object that more than one aggregate holds is
   a public module file of its own at the top (`issuing_state.rs`, held by
   `Licence` and `DeviceQualification`), as is one that no aggregate holds
-  (`approach_type.rs`). `lib.rs` re-exports the value objects so the
+  (`approach_type.rs`, `medical_assessment.rs`). `lib.rs` re-exports the value objects so the
   public API stays flat.
 
 ## Consumers

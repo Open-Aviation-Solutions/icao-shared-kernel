@@ -12,6 +12,7 @@ use time::Date;
 
 use super::aircraft_category::AircraftCategory;
 use crate::error::ValidationError;
+use crate::medical_assessment::MedicalAssessmentClass;
 
 // A licence's own categories of aircraft: a subset of `AircraftCategory`,
 // whose variants they share by name, with the conversion into it and, for
@@ -92,6 +93,38 @@ impl LicenceTitle {
             Self::AirlineTransport(category) => category.into(),
             Self::Glider => AircraftCategory::Glider,
             Self::FreeBalloon => AircraftCategory::FreeBalloon,
+        }
+    }
+
+    /// The class of Medical Assessment the licence requires: its holder "shall
+    /// not exercise the privileges of their licence unless they hold a current
+    /// Medical Assessment appropriate to the licence" (1.2.4.5, which 1.2.5.2.6
+    /// qualifies with a deferral).
+    ///
+    /// A private, glider or free balloon pilot licence requires Class 2 (2.3.1.4,
+    /// 2.9.1.5 and 2.10.1.5), and a commercial, multi-crew or airline transport
+    /// pilot licence Class 1 (2.4.1.4, 2.5.1.3 and 2.6.1.4).
+    ///
+    /// This is the class Annex 1 names for the licence, not every class that
+    /// satisfies it. Whether a holder of another class meets it, a Class 1
+    /// holder a licence that names Class 2, is the authority's rule, so
+    /// checking that a held class is in the slice is not that check. It is a
+    /// slice because Annex 1 names more than one class for a licence of one
+    /// kind, the remote pilot licence (Class 3 or Class 1, 2.13.1.4), which is
+    /// not a title here; every slice has one element today. A student pilot's
+    /// solo flight (Class 2, 2.2.3) is not a licence's privilege, and is not
+    /// here either.
+    ///
+    /// The instrument rating's hearing standard (2.7.1.3.1) is for issuing a
+    /// Medical Assessment, not for which class is held, so it is not here.
+    pub fn medical_assessment_classes(self) -> &'static [MedicalAssessmentClass] {
+        match self {
+            Self::Private(_) | Self::Glider | Self::FreeBalloon => {
+                &[MedicalAssessmentClass::Class2]
+            }
+            Self::Commercial(_) | Self::MultiCrew | Self::AirlineTransport(_) => {
+                &[MedicalAssessmentClass::Class1]
+            }
         }
     }
 
