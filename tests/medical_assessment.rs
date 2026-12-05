@@ -36,5 +36,6 @@ fn each_title_requires_its_annex_1_class(
 #[test]
 fn a_class_is_named_as_annex_1_names_it() {
     assert_eq!(Class1.to_string(), "Class 1");
+    assert_eq!(Class2.to_string(), "Class 2");
     assert_eq!(MedicalAssessmentClass::Class3.to_string(), "Class 3");
 }

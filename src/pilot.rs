@@ -8,7 +8,6 @@ mod aircraft_category;
 mod capacity;
 mod licence;
 mod licence_title;
-mod medical_assessment;
 mod minimum_ages;
 
 pub use aircraft_category::AircraftCategory;
@@ -17,7 +16,6 @@ pub use licence::Licence;
 pub use licence_title::{
     AirlineTransportCategory, IssuedTitle, LicenceTitle, PrivateOrCommercialCategory,
 };
-pub use medical_assessment::MedicalAssessmentClass;
 pub use minimum_ages::{age_on, MinimumAges};
 
 use std::collections::HashSet;

@@ -11,8 +11,8 @@ use serde::{Deserialize, Serialize};
 use time::Date;
 
 use super::aircraft_category::AircraftCategory;
-use super::medical_assessment::MedicalAssessmentClass;
 use crate::error::ValidationError;
+use crate::medical_assessment::MedicalAssessmentClass;
 
 // A licence's own categories of aircraft: a subset of `AircraftCategory`,
 // whose variants they share by name, with the conversion into it and, for
@@ -103,11 +103,17 @@ impl LicenceTitle {
     ///
     /// A private, glider or free balloon pilot licence requires Class 2 (2.3.1.4,
     /// 2.9.1.5 and 2.10.1.5), and a commercial, multi-crew or airline transport
-    /// pilot licence Class 1 (2.4.1.4, 2.5.1.3 and 2.6.1.4). It is a slice so
-    /// that a title requiring any of several classes can be given: none does
-    /// yet, as the licence that does, the remote pilot licence (Class 3 or
-    /// Class 1, 2.13.1.4), is not a title here. A student pilot's solo flight
-    /// (Class 2, 2.2.3) is not a licence's privilege, and is not here either.
+    /// pilot licence Class 1 (2.4.1.4, 2.5.1.3 and 2.6.1.4).
+    ///
+    /// This is the class Annex 1 names for the licence, not every class that
+    /// satisfies it. Whether a holder of another class meets it, a Class 1
+    /// holder a licence that names Class 2, is the authority's rule, so
+    /// checking that a held class is in the slice is not that check. It is a
+    /// slice because Annex 1 names more than one class for a licence of one
+    /// kind, the remote pilot licence (Class 3 or Class 1, 2.13.1.4), which is
+    /// not a title here; every slice has one element today. A student pilot's
+    /// solo flight (Class 2, 2.2.3) is not a licence's privilege, and is not
+    /// here either.
     ///
     /// The instrument rating's hearing standard (2.7.1.3.1) is for issuing a
     /// Medical Assessment, not for which class is held, so it is not here.

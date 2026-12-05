@@ -20,9 +20,8 @@ use std::fmt;
 ///
 /// [`LicenceTitle::medical_assessment_classes`](crate::LicenceTitle::medical_assessment_classes)
 /// gives the class each title of licence requires. A State's own kind of
-/// medical for which Annex 1 has no class is not a variant: the enum is
-/// `#[non_exhaustive]` so that a later amendment adding a class is not a
-/// breaking change.
+/// medical for which Annex 1 has no class is not a variant. The enum is
+/// `#[non_exhaustive]`, so a consumer's `match` on it needs a wildcard arm.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum MedicalAssessmentClass {
