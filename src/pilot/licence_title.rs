@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 use time::Date;
 
 use super::aircraft_category::AircraftCategory;
+use super::medical_assessment::MedicalAssessmentClass;
 use crate::error::ValidationError;
 
 // A licence's own categories of aircraft: a subset of `AircraftCategory`,
@@ -92,6 +93,32 @@ impl LicenceTitle {
             Self::AirlineTransport(category) => category.into(),
             Self::Glider => AircraftCategory::Glider,
             Self::FreeBalloon => AircraftCategory::FreeBalloon,
+        }
+    }
+
+    /// The class of Medical Assessment the licence requires: its holder "shall
+    /// not exercise the privileges of their licence unless they hold a current
+    /// Medical Assessment appropriate to the licence" (1.2.4.5, which 1.2.5.2.6
+    /// qualifies with a deferral).
+    ///
+    /// A private, glider or free balloon pilot licence requires Class 2 (2.3.1.4,
+    /// 2.9.1.5 and 2.10.1.5), and a commercial, multi-crew or airline transport
+    /// pilot licence Class 1 (2.4.1.4, 2.5.1.3 and 2.6.1.4). It is a slice so
+    /// that a title requiring any of several classes can be given: none does
+    /// yet, as the licence that does, the remote pilot licence (Class 3 or
+    /// Class 1, 2.13.1.4), is not a title here. A student pilot's solo flight
+    /// (Class 2, 2.2.3) is not a licence's privilege, and is not here either.
+    ///
+    /// The instrument rating's hearing standard (2.7.1.3.1) is for issuing a
+    /// Medical Assessment, not for which class is held, so it is not here.
+    pub fn medical_assessment_classes(self) -> &'static [MedicalAssessmentClass] {
+        match self {
+            Self::Private(_) | Self::Glider | Self::FreeBalloon => {
+                &[MedicalAssessmentClass::Class2]
+            }
+            Self::Commercial(_) | Self::MultiCrew | Self::AirlineTransport(_) => {
+                &[MedicalAssessmentClass::Class1]
+            }
         }
     }
 

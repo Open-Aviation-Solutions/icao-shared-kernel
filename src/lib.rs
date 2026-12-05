@@ -44,7 +44,7 @@ pub use fstd_session::FstdSession;
 pub use issuing_state::IssuingState;
 pub use pilot::{
     age_on, AircraftCategory, AirlineTransportCategory, Capacity, IssuedTitle, Licence,
-    LicenceTitle, MinimumAges, Pilot, PrivateOrCommercialCategory,
+    LicenceTitle, MedicalAssessmentClass, MinimumAges, Pilot, PrivateOrCommercialCategory,
 };
 
 // Compiles and runs the README's examples with the doc tests.

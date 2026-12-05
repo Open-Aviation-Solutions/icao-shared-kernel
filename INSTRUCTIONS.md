@@ -53,7 +53,7 @@ test alongside it and record the regulatory basis in the doc comment.
   `aircraft/aircraft_type.rs`,
   `aircraft/nationality_mark.rs`, `aircraft/registration.rs`; `pilot/licence.rs`, `pilot/licence_title.rs`,
   `pilot/aircraft_category.rs`, `pilot/capacity.rs`,
-  `pilot/minimum_ages.rs`; `fstd/designation.rs`, `fstd/qualification.rs`).
+  `pilot/minimum_ages.rs`, `pilot/medical_assessment.rs`; `fstd/designation.rs`, `fstd/qualification.rs`).
   An aggregate with no value objects of its own has no sibling directory
   (`fstd_session.rs`). A value object that more than one aggregate holds is
   a public module file of its own at the top (`issuing_state.rs`, held by
