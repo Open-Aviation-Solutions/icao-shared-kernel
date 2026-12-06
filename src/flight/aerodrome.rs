@@ -15,6 +15,9 @@ use crate::error::ValidationError;
 
 /// The aerodrome a flight departs from or arrives at.
 ///
+/// An [`FstdSession`](crate::FstdSession)'s departure and arrival, where it
+/// flew a route, are one too.
+///
 /// Follows ICAO Doc 4444 (PANS-ATM), Appendix 2: a flight plan gives the
 /// departure and destination aerodromes by their Doc 7910 location
 /// indicators (Items 13 and 16), and for one that has none it gives `ZZZZ`
@@ -88,8 +91,10 @@ impl From<UnlistedAerodrome> for Aerodrome {
 /// On the wire it is an object, `{"name": …, "position": {"latitude": …,
 /// "longitude": …}}`, with an absent part left out. As an [`Aerodrome`], a
 /// bare coordinate (`{"latitude": …, "longitude": …}`, with no other key),
-/// as a flight's departure or arrival was once recorded, is read as a
-/// position with no name.
+/// as a flight's departure or arrival was once recorded and as a stored
+/// [`FstdSession`](crate::FstdSession)'s still may be (from when they were a
+/// [`SignificantPoint`](crate::SignificantPoint)), is read as a position with
+/// no name.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(try_from = "DescribedData", into = "DescribedData")]
 pub struct UnlistedAerodrome {

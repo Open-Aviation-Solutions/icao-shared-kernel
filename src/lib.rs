@@ -28,6 +28,8 @@ mod iso_date;
 pub mod issuing_state;
 pub mod medical_assessment;
 pub mod pilot;
+pub mod significant_point;
+pub mod waypoint;
 
 pub use aircraft::{Aircraft, AircraftRegistration, AircraftType, NationalityMark};
 pub use approach_type::{ApproachType, RnpApchMinima};
@@ -37,8 +39,6 @@ pub use flight::coordinate::Coordinate;
 pub use flight::flight_duration::FlightDuration;
 pub use flight::flight_rules::FlightRules;
 pub use flight::location_indicator::LocationIndicator;
-pub use flight::significant_point::SignificantPoint;
-pub use flight::waypoint::Waypoint;
 pub use flight::Flight;
 pub use fstd::{DeviceDesignation, DeviceQualification, FlightSimulationTrainingDevice, FstdKind};
 pub use fstd_session::FstdSession;
@@ -48,6 +48,8 @@ pub use pilot::{
     age_on, AircraftCategory, AirlineTransportCategory, Capacity, IssuedTitle, Licence,
     LicenceTitle, MinimumAges, Pilot, PrivateOrCommercialCategory,
 };
+pub use significant_point::SignificantPoint;
+pub use waypoint::Waypoint;
 
 // Compiles and runs the README's examples with the doc tests.
 #[cfg(doctest)]

@@ -4,7 +4,9 @@
 
 //! FSTD session route, duration, and the per-session simulated type.
 
-use icao_shared_kernel::{AircraftType, FlightRules, FstdSession, SignificantPoint};
+use icao_shared_kernel::{Aerodrome, AircraftType, Coordinate, FlightRules, FstdSession};
+use rust_decimal_macros::dec;
+use serde_json::json;
 use time::macros::utc_datetime;
 use uuid::Uuid;
 
@@ -20,8 +22,21 @@ fn session_of(device_id: Uuid, type_designator: &str) -> FstdSession {
     )
 }
 
-fn point(designator: &str) -> SignificantPoint {
-    SignificantPoint::designator(designator).expect("should be valid")
+fn aerodrome(location_indicator: &str) -> Aerodrome {
+    Aerodrome::listed(location_indicator).expect("should be valid")
+}
+
+/// A stored session on `device_id` with `departure` and no other route or times.
+fn stored_with_departure(device_id: Uuid, departure: serde_json::Value) -> serde_json::Value {
+    json!({
+        "id": Uuid::new_v4(),
+        "device_id": device_id,
+        "simulated_aircraft_type": null,
+        "departure": departure,
+        "arrival": null,
+        "start": null,
+        "end": null,
+    })
 }
 
 #[test]
@@ -89,15 +104,62 @@ fn route_summary_needs_both_endpoints() {
     let routed = FstdSession::new(
         device_id,
         None,
-        Some(point("YSBK")),
-        Some(point("YSCN")),
+        Some(aerodrome("YSBK")),
+        Some(aerodrome("YSCN")),
         None,
         None,
     );
     assert_eq!(routed.route_summary().unwrap(), "YSBK-YSCN");
 
-    let one_ended = FstdSession::new(device_id, None, Some(point("YSBK")), None, None, None);
+    let one_ended = FstdSession::new(device_id, None, Some(aerodrome("YSBK")), None, None, None);
     assert!(one_ended.route_summary().is_none());
+}
+
+#[test]
+fn a_session_can_depart_from_an_unlisted_aerodrome() {
+    let farm_strip = Aerodrome::unlisted(Some("Farm strip".to_owned()), None).unwrap();
+    let session = FstdSession::new(
+        Uuid::new_v4(),
+        None,
+        Some(farm_strip.clone()),
+        Some(aerodrome("YSCN")),
+        None,
+        None,
+    );
+    assert_eq!(session.departure, Some(farm_strip));
+    assert_eq!(session.route_summary().unwrap(), "Farm strip-YSCN");
+
+    let json = serde_json::to_string(&session).unwrap();
+    let parsed: FstdSession = serde_json::from_str(&json).unwrap();
+    assert_eq!(parsed, session);
+}
+
+#[test]
+fn a_stored_location_indicator_reads_as_a_listed_aerodrome() {
+    let stored = stored_with_departure(Uuid::new_v4(), json!("YSBK"));
+    let session: FstdSession = serde_json::from_value(stored).unwrap();
+    assert_eq!(session.departure, Some(aerodrome("YSBK")));
+}
+
+#[test]
+fn a_stored_bare_coordinate_reads_as_an_unlisted_aerodrome_at_that_position() {
+    let stored = stored_with_departure(
+        Uuid::new_v4(),
+        json!({"latitude": "-33.9461", "longitude": "151.1772"}),
+    );
+    let session: FstdSession = serde_json::from_value(stored).unwrap();
+    let position = Coordinate::new(dec!(-33.9461), dec!(151.1772)).unwrap();
+    assert_eq!(
+        session.departure,
+        Some(Aerodrome::unlisted(None, Some(position)).unwrap())
+    );
+}
+
+#[test]
+fn a_stored_designator_that_is_not_a_location_indicator_is_refused() {
+    // A host migrates it first (pilot-logbook#341).
+    let stored = stored_with_departure(Uuid::new_v4(), json!("BIK"));
+    assert!(serde_json::from_value::<FstdSession>(stored).is_err());
 }
 
 #[test]
@@ -133,8 +195,8 @@ fn display_includes_type_and_route_when_known() {
     let session = FstdSession::new(
         Uuid::new_v4(),
         Some(AircraftType::parse("B738").unwrap()),
-        Some(point("YSSY")),
-        Some(point("YMML")),
+        Some(aerodrome("YSSY")),
+        Some(aerodrome("YMML")),
         None,
         None,
     );
@@ -146,8 +208,8 @@ fn session_round_trips_through_json() {
     let session = FstdSession::new(
         Uuid::new_v4(),
         Some(AircraftType::parse("C172").unwrap()),
-        Some(point("YSBK")),
-        Some(point("YSCN")),
+        Some(aerodrome("YSBK")),
+        Some(aerodrome("YSCN")),
         Some(utc_datetime!(2026-05-01 01:00)),
         Some(utc_datetime!(2026-05-01 02:00)),
     )

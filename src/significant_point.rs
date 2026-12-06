@@ -6,9 +6,9 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::coordinate::Coordinate;
-use super::waypoint::Waypoint;
 use crate::error::ValidationError;
+use crate::flight::coordinate::Coordinate;
+use crate::waypoint::Waypoint;
 
 /// A specified geographical location used to define an ATS route or an
 /// aircraft's flight path (ICAO "significant point").

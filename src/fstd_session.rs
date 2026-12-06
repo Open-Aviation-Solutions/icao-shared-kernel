@@ -10,9 +10,9 @@ use time::UtcDateTime;
 use uuid::Uuid;
 
 use crate::aircraft::AircraftType;
+use crate::flight::aerodrome::Aerodrome;
 use crate::flight::flight_duration::FlightDuration;
 use crate::flight::flight_rules::FlightRules;
-use crate::flight::significant_point::SignificantPoint;
 
 /// Shared record identifying a session flown on a
 /// [`FlightSimulationTrainingDevice`](crate::FlightSimulationTrainingDevice).
@@ -42,10 +42,13 @@ pub struct FstdSession {
     /// `None` when the device represented no specific type, or when the type
     /// flown is not known.
     pub simulated_aircraft_type: Option<AircraftType>,
-    /// The simulated departure point, if the session flew a route.
-    pub departure: Option<SignificantPoint>,
-    /// The simulated arrival point, if the session flew a route.
-    pub arrival: Option<SignificantPoint>,
+    /// The aerodrome the simulated flight departed from, if the session flew
+    /// a route: an [`Aerodrome`], as a [`Flight`](crate::Flight)'s departure
+    /// is, listed by its location indicator or unlisted and described.
+    pub departure: Option<Aerodrome>,
+    /// The aerodrome the simulated flight arrived at, if the session flew a
+    /// route, as [`departure`](Self::departure) is.
+    pub arrival: Option<Aerodrome>,
     pub start: Option<UtcDateTime>,
     pub end: Option<UtcDateTime>,
     /// The flight rules the simulated flight was flown under, if recorded: a
@@ -60,8 +63,8 @@ impl FstdSession {
     pub fn new(
         device_id: Uuid,
         simulated_aircraft_type: Option<AircraftType>,
-        departure: Option<SignificantPoint>,
-        arrival: Option<SignificantPoint>,
+        departure: Option<Aerodrome>,
+        arrival: Option<Aerodrome>,
         start: Option<UtcDateTime>,
         end: Option<UtcDateTime>,
     ) -> Self {
@@ -84,8 +87,8 @@ impl FstdSession {
         id: Uuid,
         device_id: Uuid,
         simulated_aircraft_type: Option<AircraftType>,
-        departure: Option<SignificantPoint>,
-        arrival: Option<SignificantPoint>,
+        departure: Option<Aerodrome>,
+        arrival: Option<Aerodrome>,
         start: Option<UtcDateTime>,
         end: Option<UtcDateTime>,
     ) -> Self {
@@ -109,8 +112,11 @@ impl FstdSession {
         }
     }
 
-    /// Canonical short route string, e.g. `YSBK-YSCN` — `Some` only when both
-    /// endpoints were recorded.
+    /// A short route string for showing, e.g. `YSBK-YSCN`: the departure and
+    /// the arrival joined by `-`, as
+    /// [`Flight::route_summary`](crate::Flight::route_summary) joins them —
+    /// `Some` only when both were recorded. It is not to be split back into
+    /// the two, since an unlisted aerodrome's name or position may hold a `-`.
     pub fn route_summary(&self) -> Option<String> {
         match (&self.departure, &self.arrival) {
             (Some(departure), Some(arrival)) => Some(format!("{departure}-{arrival}")),

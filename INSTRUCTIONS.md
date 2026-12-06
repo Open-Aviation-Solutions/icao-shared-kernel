@@ -47,8 +47,7 @@ test alongside it and record the regulatory basis in the doc comment.
   returning `Result<Self, ValidationError>`; no public way to build an invalid value.
 - Module layout: each aggregate is a module file (`flight.rs`) with a sibling
   directory of the same name holding its value-object submodules
-  (`flight/aerodrome.rs`, `flight/waypoint.rs`, `flight/coordinate.rs`,
-  `flight/significant_point.rs`, `flight/flight_duration.rs`,
+  (`flight/aerodrome.rs`, `flight/coordinate.rs`, `flight/flight_duration.rs`,
   `flight/flight_rules.rs`, `flight/location_indicator.rs`;
   `aircraft/aircraft_type.rs`,
   `aircraft/nationality_mark.rs`, `aircraft/registration.rs`; `pilot/licence.rs`, `pilot/licence_title.rs`,
@@ -58,7 +57,8 @@ test alongside it and record the regulatory basis in the doc comment.
   (`fstd_session.rs`). A value object that more than one aggregate holds is
   a public module file of its own at the top (`issuing_state.rs`, held by
   `Licence` and `DeviceQualification`), as is one that no aggregate holds
-  (`approach_type.rs`, `medical_assessment.rs`). `lib.rs` re-exports the value objects so the
+  (`approach_type.rs`, `medical_assessment.rs`, `significant_point.rs` and
+  `waypoint.rs`). `lib.rs` re-exports the value objects so the
   public API stays flat.
 
 ## Consumers
