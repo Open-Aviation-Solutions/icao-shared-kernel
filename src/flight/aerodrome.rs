@@ -15,6 +15,9 @@ use crate::error::ValidationError;
 
 /// The aerodrome a flight departs from or arrives at.
 ///
+/// An [`FstdSession`](crate::FstdSession)'s departure and arrival, where it
+/// flew a route, are one too.
+///
 /// Follows ICAO Doc 4444 (PANS-ATM), Appendix 2: a flight plan gives the
 /// departure and destination aerodromes by their Doc 7910 location
 /// indicators (Items 13 and 16), and for one that has none it gives `ZZZZ`
