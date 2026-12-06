@@ -112,8 +112,11 @@ impl FstdSession {
         }
     }
 
-    /// Canonical short route string, e.g. `YSBK-YSCN` — `Some` only when both
-    /// endpoints were recorded.
+    /// A short route string for showing, e.g. `YSBK-YSCN`: the departure and
+    /// the arrival joined by `-`, as
+    /// [`Flight::route_summary`](crate::Flight::route_summary) joins them —
+    /// `Some` only when both were recorded. It is not to be split back into
+    /// the two, since an unlisted aerodrome's name or position may hold a `-`.
     pub fn route_summary(&self) -> Option<String> {
         match (&self.departure, &self.arrival) {
             (Some(departure), Some(arrival)) => Some(format!("{departure}-{arrival}")),

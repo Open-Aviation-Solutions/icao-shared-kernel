@@ -91,8 +91,10 @@ impl From<UnlistedAerodrome> for Aerodrome {
 /// On the wire it is an object, `{"name": …, "position": {"latitude": …,
 /// "longitude": …}}`, with an absent part left out. As an [`Aerodrome`], a
 /// bare coordinate (`{"latitude": …, "longitude": …}`, with no other key),
-/// as a flight's departure or arrival was once recorded, is read as a
-/// position with no name.
+/// as a flight's departure or arrival was once recorded and as a stored
+/// [`FstdSession`](crate::FstdSession)'s still may be (from when they were a
+/// [`SignificantPoint`](crate::SignificantPoint)), is read as a position with
+/// no name.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(try_from = "DescribedData", into = "DescribedData")]
 pub struct UnlistedAerodrome {
