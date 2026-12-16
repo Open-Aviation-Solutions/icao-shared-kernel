@@ -57,7 +57,7 @@ test alongside it and record the regulatory basis in the doc comment.
   (`fstd_session.rs`). A value object that more than one aggregate holds is
   a public module file of its own at the top (`issuing_state.rs`, held by
   `Licence` and `DeviceQualification`), as is one that no aggregate holds
-  (`approach_type.rs`, `medical_assessment.rs`, `significant_point.rs` and
+  (`approach_type.rs`, `authority_id.rs`, `medical_assessment.rs`, `significant_point.rs` and
   `waypoint.rs`). `lib.rs` re-exports the value objects so the
   public API stays flat.
 
@@ -67,7 +67,9 @@ test alongside it and record the regulatory basis in the doc comment.
 au-casa takes `LicenceTitle` for its titles of licence, and its simulator
 classification (its task `0002`) is to build on the FSTD aggregates.
 logbook-shared-kernel takes `LocationIndicator` for an approach's aerodrome
-and `IssuingState` for an authority's State. `icao-shared-kernel-py`, the Python
+and `IssuingState` for an authority's State. `AuthorityId` names an authority
+for logbook-shared-kernel, whose `entry` module held it until it moved here
+(#48), and for `training-shared-kernel`. `icao-shared-kernel-py`, the Python
 bindings, is archived and no longer follows this crate's releases.
 
 Choose the best API, not the compatible one: while the crate is on `0.x`, a

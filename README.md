@@ -14,8 +14,8 @@ tools, and is the part of them that has no country's rules in it.
 
 ## Status
 
-Early: the version is `0.8.0`. Take it by a caret range from that version
-(`"0.8.0"`): until `1.0` a breaking release is a minor version, as
+Early: the version is `0.9.0`. Take it by a caret range from that version
+(`"0.9.0"`): until `1.0` a breaking release is a minor version, as
 [`INSTRUCTIONS.md`, "Consumers"](INSTRUCTIONS.md#consumers) sets out, though
 releases up to `0.1.3` broke each other as patches. On `main` a
 breaking change lands whenever it gives a better API, together with the changes
@@ -34,6 +34,8 @@ What is covered:
   `LocationIndicator` (the four-letter code of ICAO Doc 7910, such as an
   aerodrome's), `AircraftType`, `AircraftRegistration`, `IssuingState` (a
   licence's or a device qualification's, as an ISO 3166-1 alpha-2 code),
+  `AuthorityId` (a Licensing Authority: its State and its code together,
+  written `AU-CASA`),
   `Licence` (with the titles of licence held under it: `IssuedTitle`, `LicenceTitle` and its categories,
   `AircraftCategory`), `Capacity` (the capacity a pilot serves in on a
   flight, in Annex 1's terms), `MinimumAges` (the minimum age for each title of
@@ -93,7 +95,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-icao-shared-kernel = "0.8.0"
+icao-shared-kernel = "0.9.0"
 ```
 
 To follow `main` instead, depend on it by git and pin a commit with `rev`,
