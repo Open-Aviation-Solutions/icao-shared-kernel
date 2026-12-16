@@ -34,6 +34,8 @@ What is covered:
   `LocationIndicator` (the four-letter code of ICAO Doc 7910, such as an
   aerodrome's), `AircraftType`, `AircraftRegistration`, `IssuingState` (a
   licence's or a device qualification's, as an ISO 3166-1 alpha-2 code),
+  `AuthorityId` (a Licensing Authority: its State and its code together,
+  written `AU-CASA`),
   `Licence` (with the titles of licence held under it: `IssuedTitle`, `LicenceTitle` and its categories,
   `AircraftCategory`), `Capacity` (the capacity a pilot serves in on a
   flight, in Annex 1's terms), `MinimumAges` (the minimum age for each title of

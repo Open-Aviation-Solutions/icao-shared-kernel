@@ -20,6 +20,7 @@
 
 pub mod aircraft;
 pub mod approach_type;
+pub mod authority_id;
 pub mod error;
 pub mod flight;
 pub mod fstd;
@@ -33,6 +34,7 @@ pub mod waypoint;
 
 pub use aircraft::{Aircraft, AircraftRegistration, AircraftType, NationalityMark};
 pub use approach_type::{ApproachType, RnpApchMinima};
+pub use authority_id::AuthorityId;
 pub use error::ValidationError;
 pub use flight::aerodrome::{Aerodrome, UnlistedAerodrome};
 pub use flight::coordinate::Coordinate;
